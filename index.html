@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PIPA · Escola Batista</title>
+<link rel="icon" href="icone.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f9f8f4; font-family: "Segoe UI", Arial, sans-serif; }
+  #tela { position: relative; margin: 0 auto; }
+  #tela img.fundo { display: block; width: 100%; height: auto; }
+  .area { position: absolute; display: block; cursor: pointer; border-radius: 6px; }
+  .area:focus-visible { outline: 3px solid #4c3298; outline-offset: 2px; }
+  body.dica .area { background: rgba(76, 50, 152, .16); box-shadow: 0 0 0 2px rgba(76, 50, 152, .55) inset; transition: background .2s; }
+  .fixo { position: fixed; bottom: 0; z-index: 5; }
+  .fixo img { display: block; width: 100%; height: 100%; }
+  /* celular */
+  body.cel { background: #e9e6f2; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 0; }
+  .aparelho { position: relative; width: 414px; height: 868px; border-radius: 54px; background: #222743; padding: 12px; box-shadow: 0 30px 70px rgba(34, 39, 67, .3); }
+  .visor { position: relative; width: 390px; height: 844px; border-radius: 42px; overflow: hidden; background: #f9f8f4; }
+  .rolagem { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; }
+  .rolagem::-webkit-scrollbar { display: none; }
+  body.cel .fixo { position: absolute; }
+  @media (max-width: 500px) {
+    body.cel { padding: 0; display: block; background: #f9f8f4; }
+    .aparelho { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; background: none; }
+    .visor { width: 100%; height: 100%; border-radius: 0; }
+  }
+  /* troca de perfil, só na tela de entrada */
+  #perfis { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9; display: none; gap: 6px; align-items: center;
+            background: #fff; border: 1px solid #e2deee; border-radius: 999px; padding: 6px 8px 6px 16px; box-shadow: 0 8px 24px rgba(34, 39, 67, .12); font-size: 14px; color: #5d6275; }
+  #perfis a { text-decoration: none; color: #fff; background: #4c3298; border-radius: 999px; padding: 7px 14px; font-weight: 600; }
+  #perfis a.fam { background: #14765a; } #perfis a.prof { background: #b84672; }
+</style>
+</head>
+<body>
+<div id="tela"></div>
+<nav id="perfis" aria-label="Entrar como">Entrar como
+  <a href="#coord-home">Coordenação</a><a class="prof" href="#prof-home">Professor</a><a class="fam" href="#fam-home">Família</a>
+</nav>
+<script>
+const T = {"site":{"w":1440,"h":5755,"a":[["login",1204.2,50,155.2,48]],"f":[]},"login":{"w":1440,"h":900,"a":[["coord-home",199,479.4,440,48],["site",1181.4,54.5,90.6,21.7]],"f":[]},"coord-home":{"w":1440,"h":1089,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["nav:grade",343.3,332.3,259.8,101.4],["nav:structure",603.1,332.3,259.8,101.4],["nav:teachers",862.9,332.3,259.8,101.4],["nav:students",1122.6,332.3,259.8,101.4],["nav:grade",424.4,466.7,119.1,36],["nav:calendar",932.1,466.7,123.3,36],["nav:planning",1120.4,742.4,262,42],["nav:settings",1120.4,788.4,262,42],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-grade":{"w":1440,"h":1555,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-calendar":{"w":1440,"h":1097,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-planning":{"w":1440,"h":2116,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-grades":{"w":1440,"h":1446,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[{"src":"coord-grades-fixo0.webp","x":57.6,"w":1324.8,"h":55,"a":[]}]},"coord-teachers":{"w":1440,"h":1590,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-subjects":{"w":1440,"h":1201,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-structure":{"w":1440,"h":900,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-students":{"w":1440,"h":934,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-notices":{"w":1440,"h":900,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"coord-site":{"w":1440,"h":1447,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[{"src":"coord-site-fixo0.webp","x":57.6,"w":1324.8,"h":67,"a":[]}]},"coord-settings":{"w":1440,"h":1339,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,78.7,38],["nav:calendar",203.1,111.4,93.1,38],["nav:planning",299.2,111.4,109.9,38],["nav:grades",412.1,111.4,63.5,38],["nav:teachers",624.7,111.4,98.4,38],["nav:subjects",726.1,111.4,92.9,38],["nav:structure",822.0,111.4,72.6,38],["nav:students",897.5,111.4,69.2,38],["nav:notices",1115.8,111.4,67.0,38],["nav:site",1185.8,111.4,79.0,38],["nav:settings",1267.8,111.4,114.6,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"prof-home":{"w":1440,"h":900,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,99.3,38],["nav:calendar",223.7,111.4,93.1,38],["nav:planning",319.8,111.4,109.9,38],["nav:grades",432.7,111.4,63.5,38],["nav:notices",499.1,111.4,67.0,38],["nav:grades",1055.6,236.6,127,42],["nav:grade",947.1,306.6,108.3,36],["sair",1318.2,25.4,64.2,42]],"f":[]},"prof-grade":{"w":1440,"h":1081,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,99.3,38],["nav:calendar",223.7,111.4,93.1,38],["nav:planning",319.8,111.4,109.9,38],["nav:grades",432.7,111.4,63.5,38],["nav:notices",499.1,111.4,67.0,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"prof-calendar":{"w":1440,"h":1097,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,99.3,38],["nav:calendar",223.7,111.4,93.1,38],["nav:planning",319.8,111.4,109.9,38],["nav:grades",432.7,111.4,63.5,38],["nav:notices",499.1,111.4,67.0,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"prof-planning":{"w":1440,"h":900,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,99.3,38],["nav:calendar",223.7,111.4,93.1,38],["nav:planning",319.8,111.4,109.9,38],["nav:grades",432.7,111.4,63.5,38],["nav:notices",499.1,111.4,67.0,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"prof-grades":{"w":1440,"h":1446,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,99.3,38],["nav:calendar",223.7,111.4,93.1,38],["nav:planning",319.8,111.4,109.9,38],["nav:grades",432.7,111.4,63.5,38],["nav:notices",499.1,111.4,67.0,38],["sair",1318.2,25.4,64.2,42]],"f":[{"src":"prof-grades-fixo0.webp","x":57.6,"w":1324.8,"h":55,"a":[]}]},"prof-notices":{"w":1440,"h":900,"a":[["nav:home",57.6,111.4,60.8,38],["nav:grade",121.4,111.4,99.3,38],["nav:calendar",223.7,111.4,93.1,38],["nav:planning",319.8,111.4,109.9,38],["nav:grades",432.7,111.4,63.5,38],["nav:notices",499.1,111.4,67.0,38],["sair",1318.2,25.4,64.2,42]],"f":[]},"fam-home":{"w":390,"h":1280,"a":[["nav:calendar",284.6,287.5,90.4,44],["nav:bag",40,702.6,182.3,44],["nav:grades",15,1131.2,360,44]],"f":[{"src":"fam-home-fixo0.webp","x":0,"w":390,"h":63,"a":[["nav:home",2,4,64.3,54],["nav:calendar",66.3,4,64.3,54],["nav:bag",130.7,4,64.3,54],["nav:grades",195,4,64.3,54],["nav:notices",259.3,4,64.3,54],["nav:settings",323.7,4,64.3,54]]}]},"fam-calendar":{"w":390,"h":1211,"a":[],"f":[{"src":"fam-calendar-fixo0.webp","x":0,"w":390,"h":63,"a":[["nav:home",2,4,64.3,54],["nav:calendar",66.3,4,64.3,54],["nav:bag",130.7,4,64.3,54],["nav:grades",195,4,64.3,54],["nav:notices",259.3,4,64.3,54],["nav:settings",323.7,4,64.3,54]]}]},"fam-bag":{"w":390,"h":844,"a":[],"f":[{"src":"fam-bag-fixo0.webp","x":0,"w":390,"h":63,"a":[["nav:home",2,4,64.3,54],["nav:calendar",66.3,4,64.3,54],["nav:bag",130.7,4,64.3,54],["nav:grades",195,4,64.3,54],["nav:notices",259.3,4,64.3,54],["nav:settings",323.7,4,64.3,54]]}]},"fam-grades":{"w":390,"h":1412,"a":[],"f":[{"src":"fam-grades-fixo0.webp","x":0,"w":390,"h":63,"a":[["nav:home",2,4,64.3,54],["nav:calendar",66.3,4,64.3,54],["nav:bag",130.7,4,64.3,54],["nav:grades",195,4,64.3,54],["nav:notices",259.3,4,64.3,54],["nav:settings",323.7,4,64.3,54]]}]},"fam-notices":{"w":390,"h":844,"a":[],"f":[{"src":"fam-notices-fixo0.webp","x":0,"w":390,"h":63,"a":[["nav:home",2,4,64.3,54],["nav:calendar",66.3,4,64.3,54],["nav:bag",130.7,4,64.3,54],["nav:grades",195,4,64.3,54],["nav:notices",259.3,4,64.3,54],["nav:settings",323.7,4,64.3,54]]}]},"fam-settings":{"w":390,"h":901,"a":[["sair",15,732.4,64.2,44]],"f":[{"src":"fam-settings-fixo0.webp","x":0,"w":390,"h":63,"a":[["nav:home",2,4,64.3,54],["nav:calendar",66.3,4,64.3,54],["nav:bag",130.7,4,64.3,54],["nav:grades",195,4,64.3,54],["nav:notices",259.3,4,64.3,54],["nav:settings",323.7,4,64.3,54]]}]}};
+const tela = document.getElementById('tela');
+const perfis = document.getElementById('perfis');
+
+function destino(alvo, atual) {
+  if (alvo === 'sair' || alvo === 'login') return 'login';
+  if (alvo.startsWith('nav:')) {
+    const pref = atual.split('-')[0];
+    const nome = pref + '-' + alvo.slice(4);
+    return T[nome] ? nome : null;
+  }
+  return T[alvo] ? alvo : null;
+}
+
+function areas(lista, w, h, atual, emPx) {
+  const frag = document.createDocumentFragment();
+  for (const [alvo, x, y, aw, ah] of lista) {
+    const d = destino(alvo, atual);
+    if (!d) continue;
+    const a = document.createElement('a');
+    a.className = 'area'; a.href = '#' + d; a.setAttribute('aria-label', d);
+    a.style.left = (x / w * 100) + '%'; a.style.top = (y / h * 100) + '%';
+    a.style.width = (aw / w * 100) + '%'; a.style.height = (ah / h * 100) + '%';
+    frag.appendChild(a);
+  }
+  return frag;
+}
+
+function camadaFixa(f, atual, escala, esquerda) {
+  const div = document.createElement('div');
+  div.className = 'fixo';
+  div.style.left = (esquerda + f.x * escala) + 'px';
+  div.style.width = (f.w * escala) + 'px';
+  div.style.height = (f.h * escala) + 'px';
+  const img = document.createElement('img'); img.src = 'telas/' + f.src; img.alt = '';
+  div.appendChild(img);
+  div.appendChild(areas(f.a, f.w, f.h, atual));
+  return div;
+}
+
+function mostrar() {
+  let nome = location.hash.slice(1);
+  if (!T[nome]) nome = 'site';
+  const t = T[nome];
+  const celular = nome.startsWith('fam-');
+  document.body.className = celular ? 'cel' : '';
+  perfis.style.display = nome === 'login' ? 'flex' : 'none';
+  tela.innerHTML = '';
+  document.querySelectorAll('.fixo, .aparelho').forEach(e => e.remove());
+
+  const pagina = document.createElement('div');
+  pagina.style.position = 'relative';
+  const img = document.createElement('img');
+  img.className = 'fundo'; img.src = 'telas/' + nome + '.webp'; img.alt = nome;
+  pagina.appendChild(img);
+  pagina.appendChild(areas(t.a, t.w, t.h, nome));
+
+  if (celular) {
+    tela.style.maxWidth = 'none'; window.onresize = null;
+    const ap = document.createElement('div'); ap.className = 'aparelho';
+    const visor = document.createElement('div'); visor.className = 'visor';
+    const rol = document.createElement('div'); rol.className = 'rolagem';
+    rol.appendChild(pagina); visor.appendChild(rol);
+    const largura = () => visor.clientWidth;
+    for (const f of t.f) visor.appendChild(camadaFixa(f, nome, largura() / t.w || 1, 0));
+    ap.appendChild(visor);
+    tela.appendChild(ap);
+    const cabe = () => { const k = innerWidth > 500 ? Math.min(1, (innerHeight - 32) / 868) : 1; ap.style.transform = k < 1 ? 'scale(' + k + ')' : ''; ap.style.margin = k < 1 ? ((k - 1) * 434) + 'px 0' : ''; };
+    cabe(); window.onresize = cabe;
+    // reajusta a camada fixa depois que o visor tem tamanho
+    requestAnimationFrame(() => { visor.querySelectorAll('.fixo').forEach(e => e.remove()); const k = visor.clientWidth / t.w; for (const f of t.f) visor.appendChild(camadaFixa(f, nome, k, 0)); });
+  } else {
+    tela.style.maxWidth = t.w + 'px';
+    tela.appendChild(pagina);
+    const posiciona = () => {
+      document.querySelectorAll('.fixo').forEach(e => e.remove());
+      const r = tela.getBoundingClientRect(); const k = r.width / t.w;
+      for (const f of t.f) document.body.appendChild(camadaFixa(f, nome, k, r.left));
+    };
+    posiciona();
+    window.onresize = posiciona;
+  }
+  window.scrollTo(0, 0);
+  document.title = 'PIPA · Escola Batista';
+}
+
+// clique fora de uma área: mostra por um instante onde dá para clicar
+document.addEventListener('click', e => {
+  if (e.target.closest('.area, #perfis')) return;
+  document.body.classList.add('dica');
+  clearTimeout(window._dica); window._dica = setTimeout(() => document.body.classList.remove('dica'), 900);
+});
+window.addEventListener('hashchange', mostrar);
+// pré-carrega as telas
+for (const n of Object.keys(T)) { const i = new Image(); i.src = 'telas/' + n + '.webp'; }
+mostrar();
+</script>
+</body>
+</html>
